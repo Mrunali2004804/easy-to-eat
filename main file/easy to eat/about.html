@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - TiffinService</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 0;
+        }
+        
+        /* Header with active navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-container:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+            border: 2px solid #ff6b6b;
+            transition: all 0.3s ease;
+        }
+        
+        .logo-img:hover {
+            transform: rotate(10deg);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            padding: 8px 0;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+        
+        /* Active navigation styling */
+        nav ul li a.active {
+            color: #ff6b6b;
+        }
+        
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover {
+            color: #ff6b6b;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ff6b6b;
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        /* About Banner */
+        .about-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-banner h1 {
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Empower Section */
+        .empower-section {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .empower-left {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px 40px;
+        }
+        
+        .empower-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+        
+        .empower-item.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .empower-item img {
+            width: 60px;
+            height: 60px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .empower-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #ff6b6b;
+        }
+        
+        .empower-item p {
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .empower-right {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .empower-right img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.5s ease;
+        }
+        
+        .empower-right img:hover {
+            transform: scale(1.03);
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        
+        .about-section h3 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #333;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about-section h3::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .about-section p {
+            margin-bottom: 25px;
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .about-section p.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .highlight {
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+        }
+        
+        /* Unique Trending Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 60px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #ffa36c, #ff6b6b);
+            background-size: 200% 100%;
+            animation: gradientMove 3s linear infinite;
+        }
+        
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            bottom: -8px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .footer-column p, .footer-column a {
+            margin-bottom: 12px;
+            display: block;
+            color: #b8c1ec;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: #ffa36c;
+            padding-left: 5px;
+        }
+        
+        .slogan {
+            font-style: italic;
+            color: #ffa36c;
+            margin-top: 15px;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            transform: translateY(-3px);
+        }
+        
+        .footer-newsletter {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .newsletter-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 10px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .newsletter-input::placeholder {
+            color: #b8c1ec;
+        }
+        
+        .newsletter-btn {
+            padding: 10px 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background: linear-gradient(45deg, #ffa36c, #ff6b6b);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #b8c1ec;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-decoration {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 992px) {
+            .about-banner h1 {
+                font-size: 2.8rem;
+            }
+            
+            .empower-section {
+                flex-direction: column;
+            }
+            
+            .empower-left {
+                order: 2;
+            }
+            
+            .empower-right {
+                order: 1;
+                margin-bottom: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #fff;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                display: none;
+                animation: slideDown 0.3s ease;
+            }
+            
+            @keyframes slideDown {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 12px 0;
+            }
+            
+            .about-banner h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-section h3 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .about-banner {
+                height: 30vh;
+            }
+            
+            .about-banner h1 {
+                font-size: 1.8rem;
+            }
+            
+            .about-section h3 {
+                font-size: 1.8rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="./assets/logo img.jpg" alt="TiffinService Logo" class="logo-img">
+                <div class="logo-text">TiffinService</div>
+            </div>
+            <div class="menu-toggle" id="menuToggle">☰</div>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./about.html" class="active">About</a></li>
+                    <li><a href="./local tifhin.html">Local Tiffin</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="./services.html">Services</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- About Banner -->
+    <section class="about-banner">
+        <h1>About Us</h1>
+    </section>
+
+    <!-- Empower Section -->
+    <section class="empower-section">
+        <div class="empower-left">
+            <div class="empower-item">
+                <img src="https://img.icons8.com/ios-filled/50/ff6b6b/visible--v1.png" alt="Vision Icon">
+                <div>
+                    <h4>OUR VISION</h4>
+                    <p>Uniting People by Celebrating the Diversity of Traditional Food Culture.</p>
+                </div>
+            </div>
+        
+            <div class="empower-item">
+                <img src="https://img.icons8.com/ios-filled/50/ff6b6b/goal.png" alt="Mission Icon">
+                <div>
+                    <h4>OUR MISSION</h4>
+                    <p>"GHAR GHAR STARTUP": Empowering Women to Create a Healthy India.</p>
+                </div>
+            </div>
+        
+            <div class="empower-item">
+                <img src="https://img.icons8.com/ios-filled/50/ff6b6b/like--v1.png" alt="Values Icon">
+                <div>
+                    <h4>OUR VALUES</h4>
+                    <p>Compassion: Collaboration: Celebration</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="empower-right">
+            <img src="./assets/image copy 8.png" alt="Empower Women">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section container">
+        <h3>About Us:</h3>
+        
+        <p>
+            TiffinService is World's 1st Mobile Application for Home Food made by Genuine Home Chefs. TiffinService was started to Create India's Largest self-employment opportunity for women to earn from home being a Home Chef. Food is life and we are committed to Create a Fit & Healthy India by offering
+            <span class="highlight">Healthy & Hygienic Home Cooked Food.</span>
+        </p>
+        
+        <p>
+            We are reviving the Culture of Home Food by offering people a variety of Traditional cuisines from every state of India. TiffinService is enabling Localized Home Food Experiences by delivering a Delicious variety of Authentic cuisines cooked by Talented Home Chefs. Home Chefs have learned the art of cooking through their unwavering passion and coached by their mother and grandmother to sprinkle love in food.
+        </p>
+        
+        <p>
+            TiffinService is very selective and responsible in selecting Home Chefs. As a Company Policy, our Chef Enrolment team visits every aspiring Home chef to check for Kitchen hygiene and cleanliness, Food Quality and Packaging standards. Our Team of Food Tasting Experts Upholds our unwavering Customer Promise to serve Delicious and Healthy Food. We are proud that 100% of our Home Chefs are FSSAI Registered.
+        </p>
+        
+        <p>
+            We enter into an agreement with Home Chefs after they qualify for all the Standards of on boarding so that our commitment to Users about Food Quality, Health & Hygiene standards is always valued. We are Obsessed about Food Quality and as a policy every we call up every Customer to seek their Feedback on Food Delivered. As a practice, Our Home Chefs call up all customers to seek their taste preferences before cooking the Food.
+        </p>
+        
+        <p>
+            Our Chefs come from all parts of the country and serve their unique traditional cuisines. From Bengali Food to Gujrati Food, Rajasthani Food ...Maharashtrian Footman Food to Andhra food, Kashmiri Food to Assamese Food, we serve the most Authentic Food Homewood the Traditional Food Culture of India. Food is cooked only when an Order is booked. We Stand for Fresh, Delicious and Healthy Food made in Hygienic Home Kitchens.
+        </p>
+        
+        <p>Celebrate Home Food Every day and Explore the Food Culture of India. We feel Humbled that we are enabling Homemakers to contribute towards Nation Building and overjoyed with our Purpose –"Ghar Ki Lakshmi Bani Bharat ki Lakshmi"</p>
+        
+        <p>We wish everyone a Healthy Life. Eat Healthy Home Food and Stay Fit.</p>
+    </section>
+
+    <!-- Unique Trending Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>Quality services with customer focus.</p>
+                    <div class="slogan">"Vision to Reality"</div>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Opening Hours</h3>
+                    <p><i class="far fa-clock"></i> Mon-Fri: 9AM-6PM</p>
+                    <p><i class="far fa-clock"></i> Sat: 10AM-4PM</p>
+                    <p><i class="fas fa-phone"></i> Emergency: 24/7</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Business St, City</p>
+                    <p><i class="fas fa-phone"></i> +1 (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@tiffinservice.com</p>
+                    <p><i class="fab fa-whatsapp"></i> +1 (123) 456-7890</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for updates and offers</p>
+                    <div class="footer-newsletter">
+                        <div class="newsletter-title">Stay Updated</div>
+                        <div class="newsletter-form">
+                            <input type="email" class="newsletter-input" placeholder="Your email">
+                            <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 TiffinService | Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i>
+            </div>
+        </div>
+        <div class="footer-decoration"></div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('mainNav');
+
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            // Change menu icon based on state
+            if (nav.classList.contains('active')) {
+                menuToggle.textContent = '✕';
+            } else {
+                menuToggle.textContent = '☰';
+            }
+        });
+
+        // Close menu when clicking on a nav link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    nav.classList.remove('active');
+                    menuToggle.textContent = '☰';
+                }
+            });
+        });
+
+        // Scroll animations
+        function checkScroll() {
+            const empowerItems = document.querySelectorAll('.empower-item');
+            const aboutParagraphs = document.querySelectorAll('.about-section p');
+            
+            empowerItems.forEach((item, index) => {
+                const itemPosition = item.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (itemPosition < screenPosition) {
+                    setTimeout(() => {
+                        item.classList.add('animate');
+                    }, index * 200);
+                }
+            });
+            
+            aboutParagraphs.forEach((p, index) => {
+                const pPosition = p.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (pPosition < screenPosition) {
+                    setTimeout(() => {
+                        p.classList.add('animate');
+                    }, index * 200);
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.15)';
+                header.style.padding = '10px 0';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+                header.style.padding = '15px 0';
+            }
+        });
+
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('.newsletter-input');
+                if (emailInput.value) {
+                    alert('Thank you for subscribing to our newsletter!');
+                    emailInput.value = '';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

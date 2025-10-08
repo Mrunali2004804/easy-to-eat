@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TiffinService - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 0;
+        }
+        
+        /* Header with active navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-container:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+            border: 2px solid #ff6b6b;
+            transition: all 0.3s ease;
+        }
+        
+        .logo-img:hover {
+            transform: rotate(10deg);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            padding: 8px 0;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+        
+        /* Active navigation styling */
+        nav ul li a.active {
+            color: #ff6b6b;
+        }
+        
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover {
+            color: #ff6b6b;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ff6b6b;
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 107, 107, 0.2), rgba(255, 163, 108, 0.2));
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            from { text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3); }
+            to { text-shadow: 2px 2px 15px rgba(255, 107, 107, 0.5); }
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* Restaurant section */
+        .restaurant-section {
+            padding: 80px 0;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            color: #333;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .restaurant-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .restaurant-item {
+            text-align: center;
+            width: 200px;
+            transition: transform 0.3s ease;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .restaurant-item:nth-child(1) { animation-delay: 0.1s; }
+        .restaurant-item:nth-child(2) { animation-delay: 0.2s; }
+        .restaurant-item:nth-child(3) { animation-delay: 0.3s; }
+        .restaurant-item:nth-child(4) { animation-delay: 0.4s; }
+        .restaurant-item:nth-child(5) { animation-delay: 0.5s; }
+        
+        .restaurant-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .restaurant-img-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .restaurant-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .restaurant-item:hover .restaurant-img {
+            transform: scale(1.1);
+        }
+        
+        .restaurant-item:hover .restaurant-img-container {
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.2);
+        }
+        
+        .restaurant-name {
+            margin-top: 20px;
+            font-weight: 700;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        /* Feature section */
+        .feature-section {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            height: 450px;
+            flex: 1;
+            min-width: 300px;
+            transform: translateX(-50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        
+        .slider-container.animate {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .slider {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .slide {
+            min-width: 100%;
+            transition: transform 0.5s ease;
+            display: none;
+        }
+        
+        .slide.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            color: #ff6b6b;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slider-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .prev {
+            left: 20px;
+        }
+        
+        .next {
+            right: 20px;
+        }
+        
+        .content-container {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px 40px;
+            transform: translateX(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        
+        .content-container.animate {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .content-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #333;
+            position: relative;
+        }
+        
+        .content-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            bottom: -8px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .content-text {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            color: #555;
+        }
+        
+        .read-more-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .read-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* Fullscreen section */
+        .fullscreen-section {
+            height: 60vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .fullscreen-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 10s ease;
+        }
+        
+        .fullscreen-section:hover .fullscreen-img {
+            transform: scale(1.1);
+        }
+        
+        /* Unique Trending Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 60px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #ffa36c, #ff6b6b);
+            background-size: 200% 100%;
+            animation: gradientMove 3s linear infinite;
+        }
+        
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            bottom: -8px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .footer-column p, .footer-column a {
+            margin-bottom: 12px;
+            display: block;
+            color: #b8c1ec;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: #ffa36c;
+            padding-left: 5px;
+        }
+        
+        .slogan {
+            font-style: italic;
+            color: #ffa36c;
+            margin-top: 15px;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            transform: translateY(-3px);
+        }
+        
+        .footer-newsletter {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .newsletter-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 10px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .newsletter-input::placeholder {
+            color: #b8c1ec;
+        }
+        
+        .newsletter-btn {
+            padding: 10px 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background: linear-gradient(45deg, #ffa36c, #ff6b6b);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #b8c1ec;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-decoration {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .restaurant-item {
+                width: 160px;
+            }
+            
+            .restaurant-img-container {
+                width: 140px;
+                height: 140px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #fff;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                display: none;
+                animation: slideDown 0.3s ease;
+            }
+            
+            @keyframes slideDown {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 12px 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .restaurant-item {
+                width: 140px;
+            }
+            
+            .restaurant-img-container {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .feature-section {
+                flex-direction: column;
+            }
+            
+            .slider-container {
+                margin-bottom: 40px;
+                transform: translateY(30px);
+            }
+            
+            .content-container {
+                transform: translateY(30px);
+            }
+            
+            .slider-container.animate, .content-container.animate {
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .hero {
+                height: 70vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .restaurant-row {
+                gap: 20px;
+            }
+            
+            .restaurant-item {
+                width: 130px;
+            }
+            
+            .restaurant-img-container {
+                width: 110px;
+                height: 110px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="./assets/logo img.jpg" alt="TiffinService Logo" class="logo-img">
+                <div class="logo-text">TiffinService</div>
+            </div>
+            <div class="menu-toggle">☰</div>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="./index.html" class="active">Home</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./local tifhin.html">Local Tiffin</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="./services.html">Services</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>WELCOME TO EASY TO EAT TIFFIN CENTER</h1>
+            <p>Discover the best tiffins in town with amazing cuisines from around the world</p>
+            <a href="./local tifhin.html" class="cta-button">Explore Tiffins</a>
+        </div>
+    </section>
+
+    <!-- Circular Images Section - First Row -->
+    <section class="restaurant-section">
+        <h2 class="section-title">Top Tiffin Centers</h2>
+        <div class="restaurant-row">
+            <div class="restaurant-item">
+                <a href="./local tifhin1.html">
+                    <div class="restaurant-img-container">
+                        <img src="./assets/tiffin 2.jpeg" alt="Om Sai Ram Tiffin Center" class="restaurant-img">
+                    </div>
+                    <p class="restaurant-name">Om Sai Ram Tiffin Center</p>
+                </a>
+            </div>
+            <div class="restaurant-item">
+                <a href="./local tifhin2.html">
+                    <div class="restaurant-img-container">
+                        <img src="./assets/tiffin 3.jpeg" alt="Kulswamini Tiffin Center" class="restaurant-img">
+                    </div>
+                    <p class="restaurant-name">Kulswamini Tiffin Center</p>
+                </a>
+            </div>
+            <div class="restaurant-item">
+                <a href="./local tifhin3.html">
+                    <div class="restaurant-img-container">
+                        <img src="./assets/tiffin4.jpeg" alt="Spicy Tiffin Center" class="restaurant-img">
+                    </div>
+                    <p class="restaurant-name">Spicy Tiffin Center</p>
+                </a>
+            </div>
+            <div class="restaurant-item">
+                <a href="./local tifhin4.html">
+                    <div class="restaurant-img-container">
+                        <img src="./assets/tiffin7.jpeg" alt="Laxmi Tiffin Center" class="restaurant-img">
+                    </div>
+                    <p class="restaurant-name">Laxmi Tiffin Center</p>
+                </a>
+            </div>
+            <div class="restaurant-item">
+                <a href="./local tifhin5.html">
+                    <div class="restaurant-img-container">
+                        <img src="./assets/tiffin6.jpeg" alt="Jalaram Tiffin Center" class="restaurant-img">
+                    </div>
+                    <p class="restaurant-name">Jalaram Tiffin Center</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Circular Images Section - Second Row -->
+        <div class="restaurant-row">
+            <div class="restaurant-item">
+                <a href="./local tifhin6.html">
+                    <div class="restaurant-img-container">
+                        <img src="./assets/tiffin7.jpeg" alt="Krushna Tiffin Center" class="restaurant-img">
+                    </div>
+                    <p class="restaurant-name">Krushna Tiffin Center</p>
+                </a>
+            </div>
+            <div class="restaurant-item">
+                <a href="./local tifhin7.html">
+                    <div class="restaurant-img-container">
+                        <img src="./assets/tiffin1.jpg" alt="Shree Ram Tiffin Center" class="restaurant-img">
+                    </div>
+                    <p class="restaurant-name">Shree Ram Tiffin Center</p>
+                </a>
+            </div>
+            <div class="restaurant-item">
+                <a href="./local tifhin8.html">
+                    <div class="restaurant-img-container">
+                        <img src="./assets/tiffin 3.jpeg" alt="Vishwakarma Tiffin Center" class="restaurant-img">
+                    </div>
+                    <p class="restaurant-name">Vishwakarma Tiffin Center</p>
+                </a>
+            </div>
+            <div class="restaurant-item">
+                <a href="./local tifhin9.html">
+                    <div class="restaurant-img-container">
+                        <img src="./assets/tiffin 2.jpeg" alt="Vasundhara Tiffin Center" class="restaurant-img">
+                    </div>
+                    <p class="restaurant-name">Vasundhara Tiffin Center</p>
+                </a>
+            </div>
+            <div class="restaurant-item">
+                <a href="./local tifhin10.html">
+                    <div class="restaurant-img-container">
+                        <img src="./assets/tiffin6.jpeg" alt="Palak Tiffin Center" class="restaurant-img">
+                    </div>
+                    <p class="restaurant-name">Palak Tiffin Center</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Slider with Content Section -->
+    <section class="feature-section">
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide active">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Restaurant Interior">
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Restaurant Food">
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Delicious Dish">
+                </div>
+            </div>
+            <button class="slider-btn prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-btn next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="content-container">
+            <h3 class="content-title">Our Featured Tiffin Center</h3>
+            <p class="content-text">Experience the finest dining in town with our carefully selected featured tiffin center. Enjoy exquisite dishes prepared by top chefs using only the freshest ingredients sourced locally.</p>
+            <p class="content-text">Our featured tiffin changes weekly to bring you the best culinary experiences from around the city. This week we're showcasing an amazing Italian bistro with authentic recipes passed down through generations.</p>
+            <a href="./about.html" class="read-more-btn">Read More</a>
+        </div>
+    </section>
+
+    <!-- Fullscreen Image Section -->
+    <section class="fullscreen-section">
+        <img class="fullscreen-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Full screen image of food">
+    </section>
+            
+    <!-- Unique Trending Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>Quality services with customer focus.</p>
+                    <div class="slogan">"Vision to Reality"</div>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Opening Hours</h3>
+                    <p><i class="far fa-clock"></i> Mon-Fri: 9AM-6PM</p>
+                    <p><i class="far fa-clock"></i> Sat: 10AM-4PM</p>
+                    <p><i class="fas fa-phone"></i> Emergency: 24/7</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Business St, City</p>
+                    <p><i class="fas fa-phone"></i> +1 (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@tiffinservice.com</p>
+                    <p><i class="fab fa-whatsapp"></i> +1 (123) 456-7890</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for updates and offers</p>
+                    <div class="footer-newsletter">
+                        <div class="newsletter-title">Stay Updated</div>
+                        <div class="newsletter-form">
+                            <input type="email" class="newsletter-input" placeholder="Your email">
+                            <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 TiffinService | Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i>
+            </div>
+        </div>
+        <div class="footer-decoration"></div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    nav.classList.remove('active');
+                }
+            });
+        });
+
+        // Close menu when resizing to larger screen
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                nav.classList.remove('active');
+            }
+        });
+
+        // Slider functionality - MANUAL ONLY (no auto-slide)
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.querySelector('.prev');
+        const nextBtn = document.querySelector('.next');
+
+        // Function to show a specific slide
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Show the selected slide
+            slides[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        // Function to go to next slide
+        function nextSlide() {
+            let newIndex = currentSlide + 1;
+            if (newIndex >= totalSlides) {
+                newIndex = 0;
+            }
+            showSlide(newIndex);
+        }
+
+        // Function to go to previous slide
+        function prevSlide() {
+            let newIndex = currentSlide - 1;
+            if (newIndex < 0) {
+                newIndex = totalSlides - 1;
+            }
+            showSlide(newIndex);
+        }
+
+        // Event listeners for buttons
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        // Initialize the slider
+        showSlide(0);
+
+        // Scroll animations
+        function checkScroll() {
+            const sliderContainer = document.querySelector('.slider-container');
+            const contentContainer = document.querySelector('.content-container');
+            
+            const sliderPosition = sliderContainer.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.3;
+            
+            if (sliderPosition < screenPosition) {
+                sliderContainer.classList.add('animate');
+                contentContainer.classList.add('animate');
+            }
+        }
+
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.15)';
+                header.style.padding = '10px 0';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+                header.style.padding = '15px 0';
+            }
+        });
+
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('.newsletter-input');
+                if (emailInput.value) {
+                    alert('Thank you for subscribing to our newsletter!');
+                    emailInput.value = '';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
